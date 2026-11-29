@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-stays="no">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Awwab</title>
+<!--
+  The site's home page and the link Invite a friend shares. On the shared link
+  a phone is sent on to its own store before the page paints; on the home page,
+  marked data-stays="yes", everyone stays. A computer, or a phone with scripts
+  off, stays on either, and a computer gets a code to scan with the phone. The
+  page speaks Arabic to a browser set to Arabic and English to every other.
+  WhatsApp and other apps build the link's card from the og tags without
+  running the script, and the publish fills the double-braced slots below once
+  for each page. For a look at the page as a phone or in the other language:
+  ?stay keeps a phone on it, and ?lang=ar or ?lang=en picks the language.
+
+  The phone page is the maintainer's pick of 29 November 2026 from a round of
+  53 takes: the store screenshots' light ground, the icon between the app's two
+  names, a line of what it does, "No ads" and then "100% free" marked as the
+  screenshots mark a caption's words, one phone of the Prayers tab, and both
+  stores' badges on a frosted fold over its foot. A computer gets the split
+  hero picked the same day: the words and a code to scan with the badges on the
+  reading side, the link card's three phones gathered on the other.
+-->
+<script>
+  (function () {
+    var ua = navigator.userAgent;
+    var query = location.search || '';
+    // An iPad asks for desktop pages and names itself a Mac. A Mac has no
+    // touch screen.
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var root = document.documentElement;
+    root.setAttribute('data-device', apple ? 'apple' : android ? 'android' : 'computer');
+    var picked = /[?&]lang=(ar|en)\b/.exec(query);
+    var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    if (picked ? picked[1] === 'ar' : /^ar\b/i.test(first)) {
+      root.lang = 'ar';
+      root.dir = 'rtl';
+    }
+    var store = apple
+      ? 'https://apps.apple.com/app/id6811419666'
+      : android
+        ? 'https://play.google.com/store/apps/details?id=com.ahmednmourad.awwab'
+        : null;
+    var stays = root.getAttribute('data-stays') === 'yes' || /[?&]stay\b/.test(query);
+    if (store && !stays) location.replace(store);
+  })();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://awwab.me/download/en/">
+<meta property="og:title" content="Awwab: Salah &amp; Prayer Tracker">
+<meta property="og:description" content="Log each prayer and its sunnahs in one tap, make up the ones you missed, and watch your salah grow steadier week by week. 100% free, with no ads, on iPhone and Android.">
+<meta property="og:image" content="https://awwab.me/download/en/card.jpg?v=0f6bfb1e37">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Log each prayer and its sunnahs in one tap, make up the ones you missed, and watch your salah grow steadier week by week. 100% free, with no ads, on iPhone and Android.">
+<meta name="theme-color" content="#F8FAFD">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root {
+    --ink: #12141A;
+    --sub: #5A6072;
+    --focus: #0D74CE;
+    color-scheme: light;
+    /* A phone's sizes; a wider window takes the larger ones below. */
+    --top: 58px;
+    --icon: 72px;
+    --name: 32px;
+    --what: 15px;
+    --apart: 16px;
+    --between: 6px;
+  }
+  html { background: #F8FAFD; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 16px/1.5 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang=ar] body { font-family: "SF Arabic Rounded", ui-rounded, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; }
+  html:not([lang=ar]) .ar, html[lang=ar] .en { display: none; }
+  ::selection { background: rgba(13, 116, 206, .2); }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* The store screenshots' light ground (`GROUNDS.paper` and `GLOWS` in marketing/store/src/Chart.tsx) as their
+     first slot lays it: the paper, the app's blue at the reading edge and its sunnahs' teal at the far foot, each
+     the window's own size, mirrored in Arabic. Without the gallery's violet, which the maintainer ruled out. */
+  .stage {
+    position: relative; overflow: hidden; box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center;
+    background:
+      radial-gradient(circle 95vw at 10% 32%, rgba(96, 150, 255, .34), transparent),
+      radial-gradient(circle 105vw at 105% 86%, rgba(56, 206, 184, .28), transparent),
+      linear-gradient(180deg, #F8FAFD 0%, #ECF0F7 100%);
+  }
+  html[dir=rtl] .stage {
+    background:
+      radial-gradient(circle 95vw at 90% 32%, rgba(96, 150, 255, .34), transparent),
+      radial-gradient(circle 105vw at -5% 86%, rgba(56, 206, 184, .28), transparent),
+      linear-gradient(180deg, #F8FAFD 0%, #ECF0F7 100%);
+  }
+
+  /* The card's lockup: the icon between "Awwab" over "Salah Tracker" and أَوَّاب over متتبع الصلاة, English on the
+     left and Arabic on the right whichever language the page speaks, each hugging the icon. The icon stands at the
+     page's centre, as on the card, and each name hangs off its own side: "Awwab" draws wider than أَوَّاب, so
+     centring the three as one group set the icon 15 px right of centre. */
+  .lockup { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--apart); align-self: stretch; box-sizing: border-box;
+    margin: var(--top) 0 0; padding: 0 16px; direction: ltr; font-size: inherit; font-weight: 700; }
+  .lockup img { width: var(--icon); height: var(--icon); border-radius: 22.37%; box-shadow: 0 6px 22px rgba(2, 6, 24, .35); }
+  .lockup span { display: flex; flex-direction: column; gap: var(--between); }
+  .lockup .latin { justify-self: end; align-items: flex-end; }
+  .lockup .arabic { justify-self: start; align-items: flex-end; font-family: "SF Arabic Rounded", ui-rounded, -apple-system, "Noto Sans Arabic", sans-serif; }
+  .lockup b { font-size: var(--name); line-height: 1; font-weight: 700; }
+  .lockup small { font-size: var(--what); font-weight: 500; color: var(--sub); }
+  .lockup .arabic b { letter-spacing: .05em; }
+
+  .line { max-width: 30em; margin: 24px 0 0; padding: 0 26px; text-align: center; color: var(--sub); text-wrap: balance; }
+
+  /* What the app costs, marked as the store screenshots mark a caption's words (their Caption.tsx: a white die-cut
+     edge, a soft shadow, a slight tilt): "No ads" first, on red with the no-entry sign, as an ad-free badge is drawn,
+     then "100% free" on blue. The app's name and both stores' badges already say iPhone and Android. */
+  .claim { margin: 20px 0 0; padding: 0 20px; text-align: center; white-space: nowrap; color: var(--ink);
+    font: 700 30px/1.3 -apple-system, "SF Pro Display", BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -.02em; }
+  html[lang=ar] .claim { font-family: -apple-system, "SF Arabic", "Segoe UI", "Noto Sans Arabic", sans-serif; font-size: 28px; letter-spacing: 0; }
+  .claim mark { display: inline-block; padding: 0 .18em .04em; border-radius: .2em; color: #fff; box-shadow: 0 0 0 .055em #fff, 0 .06em .12em rgba(20, 32, 64, .28); }
+  .claim .ads { background: #E5484D; transform: rotate(-1.6deg); }
+  .claim .free { background: #2F7BF6; transform: rotate(1.4deg); margin-inline-start: .14em; }
+  .claim i { display: inline-block; width: 1.12em; height: 1.12em; margin-inline-end: .18em; vertical-align: -.2em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 5.6l12.8 12.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+  /* The phones, and the stores' badges on a fold over their foot. A phone's window holds one phone, the Prayers tab
+     upright in a frame that names no maker (a metal band, black glass, the screen's rounded corners), sized to the
+     height the window leaves it, so it runs on under the fold. */
+  .act { display: contents; }
+  .bed { position: relative; flex: 1 1 0; align-self: stretch; min-height: 260px; margin-top: 30px; container-type: size; }
+  .tray { position: absolute; inset: 0; }
+  .phone {
+    --w: 416.8; --u: min(calc((100cqh - 156px) / 605.6), calc(70cqw / 416.8));
+    position: absolute; left: 50%; top: 6px; transform: translateX(-50%); width: calc(var(--w) * var(--u));
+    padding: calc(var(--w) * .016 * var(--u)); border-radius: calc(var(--w) * .1587 * var(--u));
+    background: linear-gradient(135deg, #ECEEF3 0%, #A3A4AC 14%, #4A4B52 40%, #2A2B30 66%, #8A8B93 100%);
+    box-shadow:
+      inset calc(var(--w) * .002 * var(--u)) calc(var(--w) * .002 * var(--u)) calc(var(--w) * .001 * var(--u)) rgba(255, 255, 255, .7),
+      inset calc(var(--w) * -.002 * var(--u)) calc(var(--w) * -.002 * var(--u)) calc(var(--w) * .002 * var(--u)) rgba(0, 0, 0, .55);
+    /* The drop shadow is a filter: as a box-shadow, Safari on the iPhone drew it with a darker rectangle in it, whose
+       square corners showed past the frame's round ones (the maintainer's phone, 29 November 2026). A filter's blur
+       length is half a box-shadow's for the same blur, so .055 draws what .11 did. */
+    filter: drop-shadow(0 calc(var(--w) * .035 * var(--u)) calc(var(--w) * .055 * var(--u)) rgba(2, 6, 24, .5));
+  }
+  .phone.side { display: none; }
+  .glass { position: relative; padding: calc(var(--w) * .01 * var(--u)); border-radius: calc(var(--w) * .1427 * var(--u)); background: #050506; }
+  .glass img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .1327 * var(--u)); }
+  .glass::before { content: ""; position: absolute; z-index: 1; inset: calc(var(--w) * .01 * var(--u)); border-radius: calc(var(--w) * .1327 * var(--u));
+    box-shadow: inset 0 0 calc(var(--w) * .004 * var(--u)) rgba(0, 0, 0, .9); pointer-events: none; }
+  .fold { position: absolute; z-index: 2; left: -10%; right: -10%; bottom: -1px; box-sizing: border-box; height: 128px; padding-top: 36px;
+    display: flex; justify-content: center; align-items: flex-start; border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+    background: rgba(246, 248, 252, .86); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+    box-shadow: 0 -10px 30px rgba(2, 6, 24, .14); }
+
+  /* The stores' own badges, as Apple and Google supply them in each language, unaltered: together and one height,
+     App Store first in reading order, for every visitor. A computer gets a code to scan with its phone beside them. */
+  .get { position: relative; display: flex; align-items: center; gap: 24px; }
+  .qr { flex: none; display: block; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(2, 6, 24, .14); }
+  .qr svg { display: block; width: 104px; height: auto; }
+  .scan { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+  .badges { display: flex; gap: 12px; }
+  .badge { display: block; border-radius: 9px; }
+  .badge img { display: block; height: 46px; width: auto; }
+  [data-device=apple] .qr, [data-device=android] .qr, [data-device=apple] .scan, [data-device=android] .scan { display: none; }
+  [data-device=computer] .fold { height: auto; padding-bottom: 30px; }
+
+  /* The way to the other language, written in it: a chip of the fold's frosted glass with a globe, in the top corner at
+     the reading end, where sites keep it; the maintainer's pick of 29 November 2026 over a plain word there and a link
+     under the badges. It leads to the home page, where a phone stays, from the site's root: the publish gives the other
+     pages a <base> in the pictures' folder, and a link relative to the page opened the shared link's page there, which
+     sent a phone on to its store. */
+  .lang { position: absolute; z-index: 3; top: 14px; inset-inline-end: 14px; display: inline-flex; align-items: center; gap: 7px;
+    padding-block: 8px; padding-inline: 11px 13px; border-radius: 999px; color: var(--ink); text-decoration: none;
+    font: 600 14px/1 -apple-system, "SF Pro Text", BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: rgba(246, 248, 252, .86); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 0 0 1px rgba(18, 24, 44, .06), 0 6px 18px rgba(20, 32, 64, .12); }
+  .lang[lang=ar] { font-family: -apple-system, "SF Arabic", "Segoe UI", "Noto Sans Arabic", sans-serif; font-size: 15px; }
+  .lang::before { content: ""; flex: none; width: 16px; height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312141A' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .lang:hover { background: #fff; }
+
+  /* A computer's window: the split hero the maintainer picked on 29 November 2026 from three takes dealt by impeccable's
+     roll, after Pillars' and Muslim Pro's sites. The words and the way to get the app stand on the reading side, centred
+     in the window's height; the card's three phones stand on the other, upright, in the card's pixels (`--u` is one
+     of them): the middle one higher and larger, the side ones edged out from behind it until they overlap it by 24 of
+     those pixels, no more than their frames. So the alerts phone shows Fajr's minutes before the adhan, "Before the
+     adhan" and "At the adhan" with their sounds, and Compare both Ramadans' rings and its rows; tucked a third behind
+     the middle one they were covered. Diagonal steps and a fan were tried beside this and set aside. */
+  @media (min-width: 760px) {
+    :root { --icon: 96px; --name: 44px; --what: 21px; --apart: 22px; --between: 8px; }
+    .stage { display: grid; grid-template-columns: minmax(440px, 38%) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; align-items: center; }
+    .act { display: flex; flex-direction: column; align-items: center; text-align: center; grid-column: 1; grid-row: 2; }
+    .act, .fold { box-sizing: border-box; padding-inline: clamp(40px, 5vw, 96px) 24px; }
+    .lockup { margin-top: 0; padding: 0; }
+    .line { margin-top: 28px; max-width: 24em; font-size: 20px; }
+    .claim { margin-top: 26px; padding: 0; font-size: 36px; }
+    html[lang=ar] .claim { font-size: 34px; }
+    .bed { display: contents; }
+    .tray { position: relative; inset: auto; grid-column: 2; grid-row: 1 / -1; align-self: stretch; container-type: size; overflow: hidden; }
+    .phone {
+      --u: min(1px, calc((100cqh - 96px) / 752), calc((100cqw - 48px) / 1048.4));
+      box-sizing: border-box; left: auto; transform: none;
+      top: calc(50cqh + (var(--y) - 376) * var(--u)); inset-inline-start: calc(50cqw + (var(--x) - 524.2) * var(--u));
+    }
+    .phone.mid { --x: 315.8; --y: 0; z-index: 2; }
+    .phone.side { display: block; --w: 339.8; --y: 92; }
+    .phone.reading { --x: 0; }
+    .phone.other { --x: 708.6; }
+    .fold { position: static; grid-column: 1; grid-row: 3; height: auto; padding-top: 40px; padding-bottom: 0; border-radius: 0;
+      background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+    .get { gap: 22px; }
+    .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .scan { margin: 0; font-size: 17px; }
+    .qr { padding: 12px; border-radius: 18px; }
+    .qr svg { width: 128px; }
+    .badges { flex-direction: column; gap: 10px; }
+    .badge img { height: 54px; }
+    .lang { top: 24px; inset-inline-end: 28px; padding-block: 9px; padding-inline: 12px 15px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <a class="lang en" href="/?lang=ar" hreflang="ar" lang="ar">العربية</a>
+  <a class="lang ar" href="/?lang=en" hreflang="en" lang="en">English</a>
+  <div class="act">
+    <h1 class="lockup">
+      <span class="latin"><b>Awwab</b><small>Salah Tracker</small></span>
+      <img src="icon.png" alt="">
+      <span class="arabic" lang="ar" dir="rtl"><b>أَوَّاب</b><small>متتبع الصلاة</small></span>
+    </h1>
+    <p class="line"><span class="en">Log each prayer and its sunnahs in one tap, make up the ones you missed, and watch your salah grow steadier week by week.</span><span class="ar">سجل كل صلاة وسننها بضغطة واحدة، واقض ما فاتك، وانظر كيف تنتظم صلاتك أسبوعاً بعد أسبوع.</span></p>
+    <p class="claim"><mark class="ads"><i></i><span class="en">No ads</span><span class="ar">بلا إعلانات</span></mark> <mark class="free"><span class="en">100% free</span><span class="ar">مجاني بالكامل</span></mark></p>
+  </div>
+
+  <div class="bed">
+    <div class="tray">
+      <div class="phone side reading" aria-hidden="true"><div class="glass"><img src="en-compare-card.jpg" data-shot="compare-card" loading="lazy" width="720" height="1397" alt=""></div></div>
+      <div class="phone side other" aria-hidden="true"><div class="glass"><img src="en-alerts-dawn.jpg" data-shot="alerts-dawn" loading="lazy" width="720" height="1397" alt=""></div></div>
+      <div class="phone mid" aria-hidden="true"><div class="glass"><img src="en-day.jpg" data-shot="day" loading="lazy" width="720" height="1331" alt=""></div></div>
+    </div>
+    <div class="fold">
+      <div class="get">
+        <div class="qr" role="img" aria-label="QR code that opens the app's store page on a phone"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path fill="#000" d="M0 0h7v1h-7zM8 0h2v1h-2zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h5v1h-5zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM13 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h3v1h-3zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM0 9h2v1h-2zM3 9h2v1h-2zM8 9h3v1h-3zM14 9h1v1h-1zM16 9h2v1h-2zM19 9h1v1h-1zM23 9h1v1h-1zM0 10h4v1h-4zM5 10h5v1h-5zM12 10h2v1h-2zM16 10h1v1h-1zM19 10h2v1h-2zM0 11h1v1h-1zM7 11h1v1h-1zM13 11h2v1h-2zM17 11h3v1h-3zM21 11h2v1h-2zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h1v1h-1zM12 12h3v1h-3zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM3 13h3v1h-3zM11 13h1v1h-1zM13 13h4v1h-4zM18 13h3v1h-3zM24 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM2 15h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h2v1h-2zM16 15h2v1h-2zM19 15h2v1h-2zM24 15h1v1h-1zM2 16h1v1h-1zM5 16h2v1h-2zM8 16h2v1h-2zM13 16h1v1h-1zM15 16h10v1h-10zM8 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h3v1h-3zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h1v1h-1zM14 20h1v1h-1zM16 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h2v1h-2zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h4v1h-4zM20 21h5v1h-5zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h4v1h-4zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM13 23h2v1h-2zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM12 24h3v1h-3zM17 24h8v1h-8z"/></svg></div>
+        <div class="stack">
+          <p class="scan"><span class="en">Scan with your phone's camera</span><span class="ar">امسح الرمز بكاميرا هاتفك</span></p>
+          <div class="badges">
+            <a class="badge apple" href="https://apps.apple.com/app/id6811419666">
+              <img class="en" src="badges/app-store-en.svg" alt="Download on the App Store">
+              <img class="ar" src="badges/app-store-ar.svg" alt="تنزيل من App Store">
+            </a>
+            <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ahmednmourad.awwab">
+              <img class="en" src="badges/google-play-en.svg" alt="Get it on Google Play">
+              <img class="ar" src="badges/google-play-ar.svg" alt="احصل عليه من Google Play">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  // An Arabic page takes the Arabic captures. The phones load lazily, so the
+  // English ones are swapped out before a browser has asked for them.
+  (function () {
+    if (document.documentElement.lang !== 'ar') return;
+    var images = document.querySelectorAll('img[data-shot]');
+    for (var i = 0; i < images.length; i++) images[i].src = 'ar-' + images[i].getAttribute('data-shot') + '.jpg';
+    document.title = 'أَوَّاب';
+  })();
+</script>
+</body>
+</html>
